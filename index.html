@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>home</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div class="sys-controls">
+            <button id="help-btn">[ help ]</button>
+        </div>
+
+        <div id="gui-view">
+            <header class="mono-header">
+                <div class="prompt-wrapper">
+                    <span id="home-btn" class="user" title="Return home">tsyr@null</span><span id="gui-colon" class="colon"> :: </span> 
+                    <span id="gui-path" class="path">~</span> <span class="prompt-symbol">$</span> <span id="gui-cmd" class="cmd-text">whoami</span>
+                </div>
+            </header>
+
+            <nav class="dir-nav" id="gui-nav">
+                <span>cd</span>
+                <span>[ <a href="#" class="nav-link" data-filter="all">/</a> ]</span>
+                <span>[ <a href="#" class="nav-link" data-filter="pwn">/pwn</a> ]</span>
+                <span>[ <a href="#" class="nav-link" data-filter="wifi-hacking">/wifi-hacking</a> ]</span>
+            </nav>
+
+            <nav class="dir-nav hidden" id="gui-back-nav">
+                <span>[ <a href="#" id="gui-back-btn">q</a> ]</span>
+            </nav>
+
+            <main class="content">
+                <div id="whoami-content">
+                    <img id='avatar' src='./avatar.png'>
+                    <p><strong>tsyr<strong></p>
+                    <p>cybersecurity master's student.</p>
+                    <p>specially interested in <strong>Pwn</strong> and all things low-level.</p>
+                </div>
+
+                <article class="cli-file" data-dir="" data-filename="buffer-overflow.txt" style="display: none;">
+                    <h2><a href="#" class="post-link">WIP</a></h2>
+
+                    <div class="excerpt">
+                        <p>wip</p>
+                    </div>
+
+                    <div class="full-body">
+                    </div>
+                </article>
+            </main>
+        </div>
+
+        <div id="help-panel" class="hidden">
+            <div class="help-content">
+                <h2>System Controls</h2>
+                <ul>
+                    <li><strong>j / k</strong> : Move up / down</li>
+                    <li><strong>Enter / l</strong> : Read post</li>
+                    <li><strong>Shift + H/L</strong> : Switch tabs</li>
+                    <li><strong>h</strong> : Toggle this Help menu</li>
+                    <li><strong>q</strong> : Go back / Close Help</li>
+                </ul>
+            </div>
+        </div>
+        <script src="script.js"></script>
+    </body>
+</html>

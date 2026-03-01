@@ -1,0 +1,225 @@
+/* =========================================
+   1. IMPORTS & VARIABLES
+   ========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=VT323&display=swap');
+
+:root {
+    --bg-color: #050505;
+    --fg-color: #e0e0e0;
+    --dim-color: #555555; 
+}
+
+/* =========================================
+   2. GLOBAL & BASE STYLES
+   ========================================= */
+body {
+    background-color: var(--bg-color);
+    color: var(--fg-color);
+    font-family: 'Space Grotesk', sans-serif; 
+    margin: 0;
+    min-height: 100vh;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.sys-controls {
+    position: absolute;
+    top: 1rem;
+    right: 2rem;
+    z-index: 100;
+}
+
+/* =========================================
+   3. GUI (BLOG) STYLES
+   ========================================= */
+#gui-view {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.mono-header {
+    font-size: 16px;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid var(--dim-color);
+}
+
+.prompt-wrapper {
+    font-family: 'VT323', monospace; 
+    font-size: 1.2rem;
+}
+
+.user { font-weight: bold; color: #fff; }
+#home-btn {
+    cursor: pointer;
+    transition: text-shadow 0.2s, color 0.2s;
+}
+
+#home-btn:hover {
+    color: #ffffff;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+}
+
+.colon, .prompt-symbol { color: var(--dim-color); }
+.path { color: #cccccc; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.dir-nav {
+    padding: 1rem 2rem;
+    border-bottom: 1px dashed var(--dim-color);
+    font-family: 'VT323', monospace;
+    font-size: 1.2rem;
+    display: flex;
+    gap: 15px;
+}
+
+.dir-nav a {
+    color: var(--dim-color);
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.dir-nav a:hover, .dir-nav a.active {
+    color: #ffffff;
+    text-shadow: 0 0 5px rgba(255,255,255,0.5);
+}
+
+.content {
+    flex-grow: 1; 
+    padding: 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+    width: 100%; 
+    box-sizing: border-box;
+}
+
+/* GUI Command text (ls / less) */
+.cmd-text {
+    color: #ffffff;
+    margin-right: 2px;
+}
+
+/* Make article titles look like clickable links */
+.post-link {
+    color: var(--fg-color);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+}
+
+.post-link:hover {
+    border-bottom: 1px solid var(--fg-color);
+}
+
+/* --- VIM Navigation Styles --- */
+article.cli-file {
+    border-left: 2px solid transparent;
+    padding-left: 1rem;
+    transition: all 0.1s ease;
+    margin-left: -1rem; 
+}
+
+article.vim-focus {
+    border-left: 2px solid var(--fg-color);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+article.vim-focus h2::before {
+    content: "> ";
+    color: var(--fg-color);
+    font-family: 'VT323', monospace;
+}
+
+/* =========================================
+   4. HELP PANEL OVERLAY
+   ========================================= */
+#help-btn {
+    background: none;
+    border: none;
+    color: var(--dim-color);
+    font-family: 'VT323', monospace; 
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+#help-btn:hover {
+    color: var(--fg-color);
+}
+
+#help-panel {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(5, 5, 5, 0.9);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#help-panel:not(.hidden) {
+    display: flex !important;
+}
+
+.help-content {
+    background: var(--bg-color);
+    border: 1px dashed var(--dim-color);
+    padding: 2rem;
+    max-width: 400px;
+    width: 90%;
+    font-family: 'VT323', monospace;
+    font-size: 1.3rem;
+    color: var(--fg-color);
+    box-shadow: 0 0 20px rgba(0,0,0,0.8);
+}
+
+.help-content h2 {
+    margin-top: 0;
+    border-bottom: 1px solid var(--dim-color);
+    padding-bottom: 10px;
+}
+
+.help-content ul {
+    list-style: none;
+    padding: 0;
+}
+
+.help-content li {
+    margin-bottom: 0.8rem;
+}
+/* --- EXCERPT VS FULL POST LOGIC --- */
+article.cli-file .full-body {
+    display: none;
+}
+
+article.cli-file.open .excerpt {
+    display: none;
+}
+
+article.cli-file.open .full-body {
+    display: block;
+    margin-top: 20px;
+    border-top: 1px dashed var(--dim-color);
+    padding-top: 20px;
+}
+
+/* Automatically append [Read More...] to the end of the excerpt */
+article.cli-file .excerpt p:last-child::after {
+    content: " [Read More...]";
+    color: var(--dim-color);
+    font-size: 0.9em;
+    margin-left: 8px;
+    transition: color 0.2s;
+}
+
+/* Make it light up when the user highlights the post with j/k */
+article.vim-focus .excerpt p:last-child::after {
+    color: var(--fg-color);
+}
+
+#avatar {
+    width = 50px;
+    height = width;
+}
